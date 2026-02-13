@@ -1,178 +1,67 @@
-# 🎯 AI Trivia Game
+# AI Trivia Game
 
-Test your knowledge on any topic. AI generates infinite questions, you race against the clock.
+AI-powered trivia with infinite question generation using local LLMs.
 
-Built for high school students who love trivia and friendly competition.
+## Features
 
-![Demo](https://via.placeholder.com/800x400?text=AI+Trivia+Game+Demo)
+- **8 Preset Topics** - 90s Movies, Space, Memes, Chemistry, World Geography, Video Games, Ancient History, Music Theory
+- **Custom Topics** - Generate trivia on any subject
+- **Difficulty Progression** - Mix of easy/medium/hard questions
+- **Speed Scoring** - Answer faster for bonus points
+- **Streak System** - 🔥 fire badge at 3+ consecutive correct answers
+- **Leaderboard** - Top 10 scores saved locally
+- **Timer Pressure** - 12 seconds per question with visual countdown
 
-## ✨ Features
+## Tech Stack
 
-- **AI-powered questions** - infinite variety on any topic
-- **8 preset topics** - 90s Movies, Chemistry, Memes, Geography, and more
-- **Custom topics** - type anything you want
-- **Timed rounds** - 15 seconds per question
-- **Scoring system** - points for correctness + speed bonus
-- **Visual feedback** - instant ✓ or ✗ for each answer
-- **Leaderboard** - track your best scores
-- **Mobile-friendly** - play on phone or tablet
+- React 18 + Vite
+- Ollama (llama3.2:latest)
+- LocalStorage for leaderboard persistence
 
-## 🚀 Quick Start
+## Setup
 
-### Prerequisites
-
-1. **Install Ollama** (local AI runtime)
+1. **Install Ollama**:
    ```bash
-   # macOS
    brew install ollama
-   
-   # Start Ollama service
    brew services start ollama
-   ```
-
-2. **Pull the AI model**
-   ```bash
    ollama pull llama3.2:latest
    ```
 
-### Run the Game
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-```bash
-# Clone the repo
-git clone https://github.com/yourusername/ai-trivia-game.git
-cd ai-trivia-game
+3. **Run development server**:
+   ```bash
+   npm run dev
+   ```
 
-# Install dependencies
-npm install
+4. **Open browser**: http://localhost:5173
 
-# Start dev server
-npm run dev
+## How It Works
 
-# Open browser to localhost:5173
-```
+1. Select a preset topic or enter your own
+2. AI generates 10 questions with varying difficulty
+3. Answer within 12 seconds per question
+4. Earn points based on speed and accuracy
+5. Build streaks for bonus points
+6. See your final score and leaderboard ranking
 
-## 🎮 How to Play
+## Scoring
 
-1. **Choose a topic** from presets or enter your own
-2. **Click "Start Game"** - AI generates 10 questions (takes ~10 seconds)
-3. **Read the question** and timer starts (15 seconds)
-4. **Click your answer** - instant feedback
-5. **Earn points** for correct answers + speed bonus
-6. **Complete 10 questions** - see your final score
-7. **Check leaderboard** - compare with your past games
-8. **Play again** - try a different topic or beat your score
+- **Base**: 100 points per correct answer
+- **Speed Bonus**: Up to +50 points (faster = more points)
+- **Streak Bonus**: +25 points at 3+ consecutive correct answers
 
-## 📊 Scoring
+## Browser Testing
 
-- **Correct answer:** 100 points
-- **Speed bonus:** Up to 50 extra points (faster = more)
-- **Streak bonus:** +25 points for 3+ correct in a row
-- **Maximum per question:** 175 points
-- **Perfect game:** ~1,500 points (10/10, all fast)
+Open `index.html` in a browser after running `npm run dev`. Test:
+- Topic selection (preset + custom)
+- Question generation (should see 10 questions)
+- Answer selection (green for correct, red for incorrect)
+- Timer countdown (12s → 0, visual bar decreases)
+- Scoring (speed + streak bonuses)
+- Leaderboard (top 10 saved)
 
-## 🎨 Preset Topics
-
-- **90s Movies** - Test your knowledge of classic films
-- **Chemistry** - Elements, reactions, periodic table
-- **Memes & Internet Culture** - Know your memes
-- **World Geography** - Countries, capitals, landmarks
-- **Video Games** - Gaming history and trivia
-- **Sports Trivia** - Athletes, records, championships
-- **Music History** - Artists, albums, eras
-- **Science & Nature** - Biology, physics, animals, plants
-
-Or **create your own** - "Star Wars lore," "Taylor Swift songs," "My school's history," anything!
-
-## 🛠️ Tech Stack
-
-- **Frontend:** React + Vite
-- **AI:** Ollama (local LLM - llama3.2:latest)
-- **Styling:** CSS (modern, colorful, responsive)
-- **Storage:** LocalStorage (leaderboard persistence)
-
-## 🎯 For Teachers
-
-Great for:
-- **Review sessions** - make studying fun
-- **Group competitions** - class tournaments
-- **Custom learning** - create topic-specific quizzes
-- **Brain breaks** - quick 5-minute rounds
-
-## 💡 Tips for High Scores
-
-1. **Read quickly** - timer starts immediately
-2. **Trust your gut** - first instinct is often right
-3. **Learn from explanations** - read why answers are correct
-4. **Try familiar topics** - easier questions = higher scores
-5. **Play again** - different questions each time
-
-## 🏗️ How It Works
-
-1. **Topic input** - You choose or enter a topic
-2. **AI generation** - Ollama generates 10 questions with 4 options each
-3. **Game loop** - Timer → Answer → Feedback → Next
-4. **Scoring calculation** - Base points + speed bonus + streak bonus
-5. **Leaderboard** - Top scores saved to browser LocalStorage
-
-## 📂 Project Structure
-
-```
-ai-trivia-game/
-├── index.html
-├── package.json
-├── vite.config.js
-└── src/
-    ├── App.jsx           # Main app, game state
-    ├── main.jsx          # React entry point
-    ├── api/
-    │   └── ollama.js     # AI question generation
-    ├── components/
-    │   ├── TopicSelect.jsx
-    │   ├── Question.jsx
-    │   ├── Timer.jsx
-    │   └── Scoreboard.jsx
-    ├── utils/
-    │   └── scoring.js    # Score calculation logic
-    └── styles/
-        └── App.css       # All styling
-```
-
-## 🔮 Future Ideas
-
-- [ ] Multiplayer mode (real-time competition)
-- [ ] Difficulty levels (Easy/Medium/Hard)
-- [ ] Question categories (multiple choice, true/false, fill-in)
-- [ ] Achievements system
-- [ ] Share scores on social media
-- [ ] Save favorite topics
-- [ ] AI explains wrong answers
-- [ ] Voice mode (ask questions aloud)
-
-## 🤝 Contributing
-
-Built in one night as part of a high school demo project suite. PRs welcome!
-
-Ideas for improvements:
-- More preset topics
-- Better question variety
-- Improved UI/UX
-- Sound effects
-- Animations
-
-## 📜 License
-
-MIT
-
-## 🙏 Credits
-
-Built by Nix Tanaka  
-Product direction by Riley Chase  
-For high school students who love trivia and friendly competition 🎓
-
----
-
-**Have fun! Learn something new. Beat your friends' scores. Create ridiculous topics and see what AI comes up with.**
-
-Pairs perfectly with:
-- [AI Debate Simulator](https://github.com/jasonaden/ai-debate-simulator) - Watch AIs debate any topic
-- [Beat Maker](https://github.com/jasonaden/beat-maker) - Create drum beats in your browser
+Built in one night as part of a high school project portfolio.
